@@ -5,6 +5,15 @@ King是一个开源的云计费软件。主要是为了解决大型云系统计�
 系统架构
 ===========
 King下面包含了3个主要的进程：
-# King-api
-# King-server
-# King-account
+#### King-api
+King-api 是专门处理API请求的进程
+#### King-server
+King-server 是生成订单的循环扣费任务的进程
+#### King-account
+King-account 是专门对账户的资金进行控制的一个进程
+
+处理逻辑
+============
+client -> king-api ->|(account_create, account_recharge)|(oreder_create, order_update)|(price_create, price_update)
+                     
+

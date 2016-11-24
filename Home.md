@@ -14,6 +14,27 @@ King-account 是专门对账户的资金进行控制的一个进程
 
 处理逻辑
 ============
-client -> king-api ->|(account_create, account_recharge)|(oreder_create, order_update)|(price_create, price_update)
+```python
+                     |(price_create, price_update)           |
+client -> king-api ->|(account_create, account_recharge)     | -> database
+                     |(oreder_create, order_update)          |
                      
+----------------------------------------------------------------------------
+
+king-server <-> database
+    |
+检测订单状态 [根据资源状态修改order的状态]
+	|	
+根据订单生成计费任务 [order与cron表比对] -> if order not in cron: innsert -> create cron task from cron:
+	|
+cron inition -> read cron table and order_action_record table -> rpc king-account to pay bill
+	|
+cron扣费 
+    |
+rpc 
+    |
+king-account
+```
+
+
 

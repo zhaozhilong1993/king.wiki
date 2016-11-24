@@ -25,15 +25,13 @@ king-server <-> database
     |
 检测订单状态 [根据资源状态修改order的状态]
 	|	
-根据订单生成计费任务 [order与cron表比对] -> if order not in cron: innsert -> create cron task from cron:
+根据订单生成计费任务
 	|
-cron inition -> read cron table and order_action_record table -> rpc king-account to pay bill
-	|
-cron扣费 
-    |
-rpc 
-    |
-king-account
+扣费任务开始执行
+        |
+     rpc调用
+        |
+     king-account
 ```
 
 

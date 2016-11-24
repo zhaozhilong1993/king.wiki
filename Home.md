@@ -12,27 +12,8 @@ King-server 是生成订单的循环扣费任务的进程
 #### King-account
 King-account 是专门对账户的资金进行控制的一个进程
 
-处理逻辑
+API
 ============
-```python
-                     |(price_create, price_update)           |
-client -> king-api ->|(account_create, account_recharge)     | -> database
-                     |(oreder_create, order_update)          |
-                     
-----------------------------------------------------------------------------
-
-king-server <-> database
-    |
-检测订单状态 [根据资源状态修改order的状态]
-	|	
-根据订单生成计费任务
-	|
-扣费任务开始执行
-        |
-     rpc调用
-        |
-     king-account
-```
 
 
 
